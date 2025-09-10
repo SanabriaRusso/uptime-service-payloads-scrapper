@@ -39,22 +39,24 @@ Submitted JSON payloads are stored in the `requests` directory within the contai
 
 #### Usage with MiniMina
 
-If you have minimina network with uptime-service-backend, you can replace it with scrapper in order to scrape load to uptime-service-backend.
+If you have minimina network with `uptime-service-backend`, you can replace it with scrapper in order to scrape load to `uptime-service-backend`.
 
-Change this in docker-compose.yml:
-```
+Change this in corresponding `docker-compose.yml`:
+```yaml
    uptime-service-backend-e2e-test:
      container_name: uptime-service-backend-e2e-test
 -    image: 673156464838.dkr.ecr.us-west-2.amazonaws.com/block-producers-uptime:2.0.0rc3-e7ad680-testworld-2-0
 +    image: scrapper
      volumes:
-+      - /home/piotr/scrapper/requests:/usr/src/app/requests
-       - /home/piotr/.minimina/e2e-test:/local-network
-       - /home/piotr/.minimina/e2e-test/uptime-storage:/uptime-storage
++      - ${HOME}$/scrapper/requests:/usr/src/app/requests
+       - ${HOME}$/.minimina/e2e-test:/local-network
+       - ${HOME}$/.minimina/e2e-test/uptime-storage:/uptime-storage
      environment:
 ```
+
 and then do:
-```
+
+```bash
 docker compose down
 docker compose create
 ```
